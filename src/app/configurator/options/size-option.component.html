@@ -1,0 +1,15 @@
+<div class="option-section">
+  <label class="option-label"
+    ><strong>{{ option.label }}</strong></label
+  >
+  <div class="size-options">
+    <button
+      type="button"
+      *ngFor="let val of option.optionDetails.values"
+      (click)="onSelect(val.id)"
+      [class.selected]="val.id === selected"
+    >
+      {{ val.value }}
+    </button>
+  </div>
+</div>

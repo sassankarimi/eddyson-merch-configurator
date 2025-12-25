@@ -1,0 +1,25 @@
+/*
+  Styles für die Startseite. Zentriert den Inhalt und sorgt für einen
+  angenehmen Abstand. Die primäre Farbe aus dem Styleguide wird für den
+  Button verwendet (über Angular Material)
+*/
+
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--spacing-base) * 4);
+  gap: calc(var(--spacing-base) * 2);
+}
+
+.home-container h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.home-container p {
+  margin: 0;
+  max-width: 600px;
+  line-height: 1.4;
+}

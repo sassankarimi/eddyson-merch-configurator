@@ -1,0 +1,65 @@
+<!-- Grundlayout des Produkt-Konfigurators. -->
+<div class="configurator-layout" *ngIf="product as p">
+  <!-- Vorschau des Produktbildes -->
+  <div class="preview">
+    <img
+      class="product-image"
+      [src]="p.baseImageUrl"
+      [alt]="p.name"
+      [style.filter]="getColorFilter()"
+    />
+    <!-- Überlagertes Logo zur Vorschau. Wird nur angezeigt, wenn ein Logo hochgeladen wurde. -->
+    <img
+      *ngIf="uploadedLogoDataUrl()"
+      class="logo-overlay"
+      [src]="uploadedLogoDataUrl()"
+      alt="Hochgeladenes Logo"
+      [ngStyle]="getLogoPositionStyle()"
+    />
+  </div>
+
+  <!-- Konfigurationsbereich -->
+  <div class="options">
+    <h2 class="product-name">{{ p.name }}</h2>
+    <h3 class="product-title">{{ p.description.title }}</h3>
+    <p class="product-intro">{{ p.description.intro }}</p>
+
+    <!-- Farboptionen als eigene Komponente -->
+    <ng-container *ngIf="getOptionsByType('color-palette').length > 0">
+      <app-color-option
+        [option]="getOptionsByType('color-palette')[0]"
+        [selected]="selectedColor()"
+        (selectedChange)="selectedColor.set($event)"
+      ></app-color-option>
+    </ng-container>
+
+    <!-- Größenoptionen als eigene Komponente -->
+    <ng-container *ngIf="getOptionsByType('dropdown').length > 0">
+      <app-size-option
+        [option]="getOptionsByType('dropdown')[0]"
+        [selected]="selectedSize()"
+        (selectedChange)="selectedSize.set($event)"
+      ></app-size-option>
+    </ng-container>
+
+    <!-- Logo-Upload als eigene Komponente -->
+    <ng-container *ngIf="getOptionsByType('file-upload').length > 0">
+      <app-logo-upload
+        [option]="getOptionsByType('file-upload')[0]"
+        [selectedPosition]="selectedLogoPosition()"
+        (fileSelected)="onLogoSelected($event)"
+        (positionChange)="onLogoPositionChange($event)"
+      ></app-logo-upload>
+    </ng-container>
+
+    <!-- Preisbereich und Aktionsbutton -->
+    <div class="price-action">
+      <p class="price">
+        Preis: {{ currentPrice() | number: "1.2-2" }} {{ p.pricing.currency }}
+      </p>
+      <button mat-raised-button color="primary" (click)="addToCart()">
+        In den Warenkorb
+      </button>
+    </div>
+  </div>
+</div>

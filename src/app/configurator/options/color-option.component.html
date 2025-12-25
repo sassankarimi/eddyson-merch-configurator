@@ -1,0 +1,15 @@
+<div class="option-section">
+  <label class="option-label"
+    ><strong>{{ option.label }}</strong></label
+  >
+  <div class="color-options">
+    <div
+      *ngFor="let val of option.optionDetails.values"
+      class="color-swatch"
+      [ngStyle]="{ 'background-color': val.value }"
+      [class.selected]="val.id === selected"
+      (click)="onSelect(val.id)"
+      [attr.aria-label]="val.value"
+    ></div>
+  </div>
+</div>

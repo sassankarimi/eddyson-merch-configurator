@@ -1,0 +1,21 @@
+/* Styles für die Farboptionen. Nutzt den 8‑px‑Abstand aus der globalen
+   Variablendefinition und markiert ausgewählte Farben klar sichtbar. */
+
+.color-options {
+  display: flex;
+  gap: var(--spacing-base);
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gray-light);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-swatch.selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}

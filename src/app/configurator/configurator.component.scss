@@ -1,0 +1,106 @@
+.configurator-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--spacing-base) * 4);
+  padding: calc(var(--spacing-base) * 2);
+}
+
+.preview {
+  flex: 1 1 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.product-image {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Überlagertes Logo: wird absolut über dem Produktbild positioniert.
+   Der transform-Befehl zentriert das Bild horizontal, während die
+   prozentuale Breite für Skalierung sorgt. Pointer-Events werden
+   deaktiviert, damit das Logo keine Mausklicks abfängt. */
+.logo-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: auto;
+  pointer-events: none;
+}
+
+.options {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-base) * 2);
+}
+
+.product-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.product-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.product-intro {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.option-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-base);
+}
+
+.option-label {
+  font-weight: 600;
+  margin-bottom: calc(var(--spacing-base) / 2);
+}
+
+.color-palette {
+  display: flex;
+  gap: var(--spacing-base);
+}
+
+.color-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gray-light);
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.color-circle.active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.size-select {
+  min-width: 120px;
+}
+
+.price-action {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing-base) * 2);
+}
+
+.price {
+  font-weight: bold;
+  font-size: 1.2rem;
+}

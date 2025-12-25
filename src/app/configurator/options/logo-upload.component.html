@@ -1,0 +1,40 @@
+<div class="option-section">
+  <strong>
+    <label class="option-label">{{ option.label }}: </label>
+  </strong>
+  <input
+    type="file"
+    (change)="onFileChange($event)"
+    [accept]="option.optionDetails.accept"
+  />
+  <!-- Empfohlene und minimale Bildgrößen wir angezeigt -->
+  <div class="logo-info" *ngIf="selectedValue">
+    <p
+      *ngIf="
+        selectedValue.recommendedImageWidth &&
+        selectedValue.recommendedImageHeight
+      "
+    >
+      Empfohlene Logo‑Größe:
+      {{ selectedValue.recommendedImageWidth }} ×
+      {{ selectedValue.recommendedImageHeight }}
+    </p>
+    <p *ngIf="selectedValue.minImageWidth && selectedValue.minImageHeight">
+      Mindestgröße des Logos:
+      {{ selectedValue.minImageWidth }} × {{ selectedValue.minImageHeight }}
+    </p>
+  </div>
+
+  <!-- Positionsauswahl anzeigen-->
+  <div *ngIf="option.optionDetails.values.length > 1" class="position-select">
+    <label class="option-label"><strong>Logo-Position</strong></label>
+    <select
+      [value]="selectedPosition || option.optionDetails.values[0]?.id"
+      (change)="onPositionChange($event)"
+    >
+      <option *ngFor="let val of option.optionDetails.values" [value]="val.id">
+        {{ val.value }}
+      </option>
+    </select>
+  </div>
+</div>

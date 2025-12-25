@@ -1,0 +1,74 @@
+/* Globale Styles und CSS-Variablen */
+
+/* Farbpalette aus dem Styleguide */
+:root {
+  --color-primary: #f77c00; /* orange, Eddyson Merch */
+  --color-gray-dark: #4b4b4b;
+  --color-gray-medium: #888888;
+  --color-gray-light: #e5e5e5;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  /* Abstandsrhythmus */
+  --spacing-base: 8px;
+  --font-family-base: "Roboto", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--color-white);
+  color: var(--color-gray-dark);
+}
+
+// Override primary button to match our palette
+.mat-mdc-raised-button.mat-primary {
+  background-color: var(--color-primary) !important;
+  color: var(--color-white) !important;
+  --mdc-filled-button-container-shape: 999px; // pill shape
+  border-radius: 999px;
+  padding: 0 24px;
+  height: 44px;
+  font-weight: 500;
+}
+
+.mat-mdc-raised-button.mat-primary:disabled {
+  background-color: var(--color-gray-medium) !important;
+  color: var(--color-white) !important;
+  opacity: 1;
+}
+
+/* === Eddyson Merch – Rounded Buttons === */
+
+/* Raised / Filled Buttons */
+.mat-mdc-raised-button,
+.mat-mdc-unelevated-button {
+  --mdc-filled-button-container-shape: 999px; // pill shape
+  border-radius: 999px;
+  padding: 0 24px;
+  height: 44px;
+  font-weight: 500;
+}
+
+/* Text Buttons (z. B. Snackbar OK) */
+.mat-mdc-button {
+  --mdc-text-button-container-shape: 999px;
+  border-radius: 999px;
+}
+
+/* Angular Material (MDC) Snackbar Farben */
+.snackbar-primary {
+  --mdc-snackbar-container-color: var(--color-primary) !important;
+  --mdc-snackbar-supporting-text-color: var(--color-white) !important;
+}
+
+/* Action-Button (z.B. "OK") */
+.snackbar-primary .mat-mdc-button:hover {
+  background-color: var(--color-gray-medium) !important;
+  color: transparent !important;
+}
+.snackbar-primary .mdc-button__label {
+  color: var(--color-white) !important;
+}
+.snackbar-primary .mat-mdc-button {
+  color: var(--color-white) !important;
+}
